@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { PronunciationPractice, type PracticeTarget } from '../components/PronunciationPractice';
 import { recognitionSupported } from '../speech/recognizer';
 import { peakLevel, recorderSupported, startRecording, supportedMimeTypes } from '../speech/recorder';
-import { englishVoices, onVoicesChanged, ttsSupported } from '../speech/tts';
+import { useProgress } from '../lib/store';
+import { currentVoice, englishVoices, onVoicesChanged, ttsSupported } from '../speech/tts';
 
 const SAMPLES: PracticeTarget[] = [
   { label: 'UART', text: 'UART', kind: 'word' },
@@ -22,6 +23,7 @@ type Check = { name: string; ok: boolean | null; detail: string };
 
 /** Shows what this browser supports and lets you try microphone + speech recognition. */
 export function Diagnostics() {
+  const { voiceURI } = useProgress().settings;
   const [voiceCount, setVoiceCount] = useState(() => englishVoices().length);
   const [log, setLog] = useState<string[]>([]);
   const [micTest, setMicTest] = useState<string>('');
@@ -38,7 +40,11 @@ export function Diagnostics() {
     { name: 'Mở từ màn hình chính', ok: null, detail: isStandalone() ? 'có' : 'không' },
     { name: 'Nhận dạng giọng nói', ok: recognitionSupported(), detail: recognitionSupported() ? 'có' : 'không hỗ trợ' },
     { name: 'Ghi âm (MediaRecorder)', ok: recorderSupported(), detail: supportedMimeTypes().join(', ') || '—' },
-    { name: 'Giọng đọc tiếng Anh', ok: ttsSupported() && voiceCount > 0, detail: `${voiceCount} giọng` },
+    {
+      name: 'Giọng đọc tiếng Anh',
+      ok: ttsSupported() && voiceCount > 0,
+      detail: `${voiceCount} giọng · đang dùng: ${currentVoice(voiceURI)?.name ?? '—'}`,
+    },
     { name: 'Mạng', ok: navigator.onLine, detail: navigator.onLine ? 'online' : 'offline' },
   ];
 

@@ -1,4 +1,5 @@
 import { toSpeakable } from '../data/spoken';
+import { rankVoices } from './voices';
 
 /** Text-to-speech with the browser's built-in voices. */
 
@@ -23,20 +24,15 @@ export function onVoicesChanged(listener: () => void): () => void {
   return () => voiceListeners.delete(listener);
 }
 
+/** English voices, best first (novelty voices such as Albert are left out). */
 export function englishVoices(): SpeechSynthesisVoice[] {
-  return voices
-    .filter((v) => v.lang.toLowerCase().startsWith('en'))
-    .sort((a, b) => Number(b.lang === 'en-US') - Number(a.lang === 'en-US') || a.name.localeCompare(b.name));
+  return rankVoices(voices);
 }
 
-function pickVoice(voiceURI: string): SpeechSynthesisVoice | undefined {
+/** The voice that will be used: the chosen one if available, otherwise the best English voice. */
+export function currentVoice(voiceURI = ''): SpeechSynthesisVoice | undefined {
   const en = englishVoices();
-  return (
-    en.find((v) => v.voiceURI === voiceURI) ??
-    en.find((v) => v.lang === 'en-US' && v.localService) ??
-    en.find((v) => v.lang === 'en-US') ??
-    en[0]
-  );
+  return (voiceURI && en.find((v) => v.voiceURI === voiceURI)) || en[0];
 }
 
 export interface SpeakOptions {
@@ -52,7 +48,7 @@ export function speak(text: string, opts: SpeakOptions = {}): Promise<void> {
   return new Promise((resolve) => {
     const u = new SpeechSynthesisUtterance(toSpeakable(text));
     u.lang = 'en-US';
-    const voice = pickVoice(opts.voiceURI ?? '');
+    const voice = currentVoice(opts.voiceURI);
     if (voice) u.voice = voice;
     u.rate = opts.rate ?? 0.9;
     u.onend = () => resolve();

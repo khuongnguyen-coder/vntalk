@@ -124,8 +124,12 @@ export function Settings() {
           <>
             <label className="field">
               <span>Giọng đọc mẫu</span>
-              <select className="select" value={s.voiceURI} onChange={(e) => updateSettings({ voiceURI: e.target.value })}>
-                <option value="">Tự chọn (tiếng Anh Mỹ)</option>
+              <select
+                className="select"
+                value={voices.some((v) => v.voiceURI === s.voiceURI) ? s.voiceURI : ''}
+                onChange={(e) => updateSettings({ voiceURI: e.target.value })}
+              >
+                <option value="">Tự chọn giọng tốt nhất{voices[0] ? ` (${voices[0].name})` : ''}</option>
                 {voices.map((v) => (
                   <option key={v.voiceURI} value={v.voiceURI}>
                     {v.name} ({v.lang})
@@ -151,6 +155,21 @@ export function Settings() {
             >
               🔊 Nghe thử
             </button>
+            <details className="help">
+              <summary>Giọng đọc nghe chưa rõ?</summary>
+              <p className="small">
+                App chỉ dùng được các giọng có sẵn trong máy. Hãy tải thêm giọng tiếng Anh chất lượng cao, sau đó đóng
+                hẳn app rồi mở lại. App sẽ tự ưu tiên giọng tốt nhất, hoặc bạn tự chọn trong danh sách trên.
+              </p>
+              <p className="small">
+                <strong>iPhone:</strong> Cài đặt → Trợ năng → Nội dung được đọc → Giọng nói → Tiếng Anh → chọn giọng
+                có ghi <em>Nâng cao</em> hoặc <em>Cao cấp</em> (Enhanced / Premium), ví dụ Ava, Zoe, Samantha → tải về.
+              </p>
+              <p className="small">
+                <strong>Android:</strong> Cài đặt → tìm “Chuyển văn bản thành giọng nói” → chọn công cụ{' '}
+                <em>Dịch vụ lời nói của Google</em> → cài dữ liệu giọng Tiếng Anh (Mỹ).
+              </p>
+            </details>
           </>
         ) : (
           <p className="warning">Trình duyệt này không có giọng đọc (text-to-speech).</p>
