@@ -1,0 +1,7 @@
+node_modules
+dist
+*.log
+.DS_Store
+.claude/settings.local.json
+# Claude's project notes: kept local, not published
+.claude/memory/
