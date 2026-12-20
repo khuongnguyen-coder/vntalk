@@ -3,6 +3,21 @@ import { toSpeakable } from '../data/spoken';
 import { canonicalTokens, scoreAttempt } from './score';
 
 describe('canonicalTokens', () => {
+  it('maps how new terms are heard to how they are written', () => {
+    const same = (written: string, heard: string) => expect(canonicalTokens(heard)).toEqual(canonicalTokens(written));
+    same('U-Boot', 'you boot');
+    same('op-amp', 'op amp');
+    same('JSON payload', 'jason payload');
+    same('LoRa gateway', 'Laura gateway');
+    same('check dmesg', 'check d message');
+    same('a systemd service', 'a system d service');
+    same('the daemon', 'the demon');
+    same('AUTOSAR stack', 'auto star stack');
+    same('power MOSFET', 'power moss fet');
+    same('LIN bus', 'Lynn bus');
+    same('the SCADA system', 'the skada system');
+  });
+
   it('maps spoken abbreviations to their written form', () => {
     expect(canonicalTokens('the I squared C bus')).toEqual(['the', 'i2c', 'bus']);
     expect(canonicalTokens('over you art at 115200 baud')).toEqual(['over', 'uart', 'at', '115200', 'baud']);

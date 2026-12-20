@@ -10,9 +10,9 @@ describe('vocab/vocab.csv', () => {
     expect(issues.map((i) => `dòng ${i.line} (${i.term}): ${i.message}`)).toEqual([]);
   });
 
-  it('has about 200 words in 10 topics, each with IPA, meaning and two examples', () => {
-    expect(words.length).toBeGreaterThanOrEqual(200);
-    expect(new Set(words.map((w) => w.topic)).size).toBe(10);
+  it('has about 400 words in 13 topics, each with IPA, meaning and two examples', () => {
+    expect(words.length).toBeGreaterThanOrEqual(400);
+    expect(new Set(words.map((w) => w.topic)).size).toBe(13);
     for (const w of words) {
       expect(w.ipa, w.term).toMatch(/^\/.+\/$/);
       expect(w.vi, w.term).not.toBe('');

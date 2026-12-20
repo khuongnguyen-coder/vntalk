@@ -21,6 +21,9 @@ const TOPIC_ICONS: Record<string, string> = {
   'Mạng & IoT': '📡',
   'Kỹ thuật phần mềm': '🛠️',
   'Giao tiếp công việc': '💬',
+  'Linux nhúng & driver': '🐧',
+  'Ô tô & công nghiệp': '🚗',
+  'Cảm biến, động cơ & nguồn': '⚙️',
 };
 
 export const topicIcon = (topic: string) => TOPIC_ICONS[topic] ?? '📘';

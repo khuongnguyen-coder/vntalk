@@ -1,6 +1,6 @@
 # VNTalk — Từ vựng tiếng Anh Embedded & IT
 
-Web app cài được lên màn hình chính điện thoại (PWA) để học khoảng 200 từ vựng chuyên ngành Embedded / IT, chia 10 chủ đề.
+Web app cài được lên màn hình chính điện thoại (PWA) để học khoảng 400 từ vựng chuyên ngành Embedded / IT, chia 13 chủ đề (vi điều khiển, điện tử, giao thức, bộ nhớ, RTOS, firmware & C, gỡ lỗi, mạng & IoT, kỹ thuật phần mềm, giao tiếp công việc, Linux nhúng, ô tô & công nghiệp, cảm biến & động cơ & nguồn).
 
 - **Hôm nay**: thẻ ghi nhớ theo lặp lại ngắt quãng (kiểu Anki). Mỗi ngày ôn các từ đến hạn, cộng thêm một số từ mới (mặc định 10).
 - **Luyện tập**: 5 dạng bài — Anh→Việt, Việt→Anh, định nghĩa→từ, điền vào câu, nghe & gõ.
